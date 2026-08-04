@@ -16,3 +16,10 @@ services:
       # files never reach the repo.
       - ./config/google:/app/config/google:ro
     restart: unless-stopped
+
+# External network shared with the reverse proxy. Without this network
+# attached the proxy cannot reach this container and the site is unreachable.
+networks:
+  default:
+    name: pool_info_app-network
+    external: true
