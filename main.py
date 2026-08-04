@@ -276,7 +276,40 @@ User-agent: *
 Allow: /
 Allow: /static/
 Allow: /about
+
+Sitemap: https://xsushi.mywire.org/sitemap.xml
 """, media_type="text/plain")
+
+# Sitemap.xml for SEO
+@app.get("/sitemap.xml")
+async def sitemap_xml():
+    today = datetime.now(timezone.utc).date().isoformat()
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://xsushi.mywire.org/</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://xsushi.mywire.org/about</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>"""
+    return Response(content=xml, media_type="application/xml")
+
+# Google site verification file — served from ./config/google/ which is gitignored
+# and mounted into the container via docker-compose. Never committed to git.
+@app.get("/google22953c87bb743015.html")
+async def google_verification():
+    path = Path("config/google/google22953c87bb743015.html")
+    if not path.is_file():
+        logger.warning(f"Google verification file missing: {path}")
+        return Response(status_code=404)
+    return FileResponse(path)
 
 # Root endpoint for React app with SSR replacement logic
 # Handles root "/" AND "/about" to support SPA routing

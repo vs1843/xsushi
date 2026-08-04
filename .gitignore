@@ -1,5 +1,8 @@
 # Environment files (secrets — never commit)
 config/.env
+# Anything user-supplied in config/ (Google verification files, vendor keys, etc.)
+config/google/
+config/*.local
 
 # Node / React
 node_modules/

@@ -11,4 +11,8 @@ services:
       - "127.0.0.1:8001:8001"
     volumes:
       - ./data:/app/data
+      # Google Search Console verification file. Place at ./config/google/google22953c87bb743015.html
+      # The whole config/google/ directory is gitignored (see .gitignore) so secrets/verification
+      # files never reach the repo.
+      - ./config/google:/app/config/google:ro
     restart: unless-stopped
